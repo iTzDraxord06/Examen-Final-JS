@@ -51,15 +51,23 @@ function App() {
         <ul>
           {universidadesFiltradas.length > 0 ? (
             universidadesFiltradas.map((uni, index) => (
-              <li key={`${uni.name}-${index}`} style={{ marginBottom: '10px' }}>
-                <strong>{uni.name}</strong>
-                {uni.web_pages && uni.web_pages[0] && (
-                  <div>
+              <li key={`${uni.name}-${index}`} style={{ marginBottom: '15px' }}>
+                <div><strong>Nombre:</strong> {uni.name}</div>
+                <div><strong>País:</strong> {uni.country}</div>
+                <div>
+                  <strong>Dominio:</strong>{' '}
+                  {uni.domains && uni.domains.length > 0 ? uni.domains.join(', ') : 'No disponible'}
+                </div>
+                <div>
+                  <strong>Página web:</strong>{' '}
+                  {uni.web_pages && uni.web_pages[0] ? (
                     <a href={uni.web_pages[0]} target="_blank" rel="noreferrer">
                       {uni.web_pages[0]}
                     </a>
-                  </div>
-                )}
+                  ) : (
+                    'No disponible'
+                  )}
+                </div>
               </li>
             ))
           ) : (
